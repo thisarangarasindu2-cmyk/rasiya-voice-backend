@@ -5,7 +5,18 @@ const path = require('path');
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+
+// Hugging Face එකෙන් එන කනෙක්ෂන් වලට ඉඩ දීම (CORS Bypass)
+const io = new Server(server, {
+    cors: {
+        origin: [
+            "https://rasindu20-rasiya-voice-chat.static.hf.space",
+            "https://rasindu20-rasiya-voice-chat.hf.space"
+        ],
+        methods: ["GET", "POST"],
+        credentials: true
+    }
+});
 
 app.use(express.static(path.join(__dirname, 'public')));
 
